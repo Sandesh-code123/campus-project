@@ -1,6 +1,5 @@
 /* ============================================================
    CampusFind — Dark Slate + Amber Theme
-   Structure: striped cards, soft glows, pill navigation
    ============================================================ */
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -52,7 +51,7 @@ body {
     padding: 0 24px 60px;
 }
 
-/* ---------- Cards (striped left accent) ---------- */
+/* ---------- Cards ---------- */
 .card {
     background: #1e293b;
     border-radius: 16px;
@@ -73,7 +72,6 @@ body {
     pointer-events: none;
 }
 
-/* Welcome hero — full gradient card */
 .welcome-card {
     text-align: center;
     padding: 70px 30px;
@@ -128,7 +126,7 @@ input:focus, select:focus, textarea:focus {
     box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.18);
 }
 
-/* ---------- Buttons (pill shape) ---------- */
+/* ---------- Buttons ---------- */
 .btn {
     padding: 11px 22px;
     border: none;
@@ -169,8 +167,8 @@ input:focus, select:focus, textarea:focus {
 
 .auth-actions { display: flex; gap: 12px; margin-top: 14px; flex-wrap: wrap; }
 
-/* ---------- Tabs (sidebar buttons) ---------- */
-.tabs { display: none; } /* old horizontal bar hidden */
+/* ---------- Tabs ---------- */
+.tabs { display: none; }
 
 .tab-btn {
     padding: 12px 16px;
@@ -318,7 +316,7 @@ input:focus, select:focus, textarea:focus {
 .error-msg { color: #fca5a5; font-size: 0.88rem; min-height: 20px; margin-bottom: 8px; }
 
 /* ============================================================
-   DASHBOARD LAYOUT — sidebar + main
+   DASHBOARD LAYOUT
    ============================================================ */
 .dashboard-layout {
     display: flex;
@@ -367,7 +365,6 @@ input:focus, select:focus, textarea:focus {
 
 .admin-claims-card { border-left: 4px solid #38bdf8; }
 
-/* Claims cards inside lists */
 #received-claims-list .card,
 #admin-claims-list .card {
     background: #0f172a;
@@ -413,4 +410,12 @@ input:focus, select:focus, textarea:focus {
     .form-row { flex-direction: column; gap: 0; }
     .search-bar { flex-direction: column; align-items: stretch; }
     .welcome-card h1 { font-size: 1.8rem; }
+}
+
+/* ============================================================
+   CRITICAL — MUST BE LAST SO IT OVERRIDES EVERYTHING
+   This fixes the claim modal showing on page load.
+   ============================================================ */
+.hidden {
+    display: none !important;
 }
