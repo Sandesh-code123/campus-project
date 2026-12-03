@@ -28,8 +28,8 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: #4f46e5
 .btn-dark { background: #1e293b; color: white; }
 .auth-actions { display: flex; gap: 10px; margin-top: 10px; }
 
-/* Tabs */
-.tabs { display: flex; gap: 10px; margin-bottom: 25px; background: #e2e8f0; padding: 6px; border-radius: 10px; display: inline-flex; }
+/* Tabs (base styles kept, horizontal bar hidden) */
+.tabs { display: none; } /* original horizontal tab bar hidden */
 .tab-btn { padding: 10px 20px; background: transparent; border: none; border-radius: 8px; cursor: pointer; font-weight: 600; color: #64748b; transition: all 0.2s; }
 .tab-btn:hover { color: #1e293b; }
 .tab-btn.active { background: #fff; color: #4f46e5; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
@@ -59,6 +59,108 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: #4f46e5
 .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.7); backdrop-filter: blur(4px); display: flex; justify-content: center; align-items: center; z-index: 1000; }
 .modal-content { width: 100%; max-width: 500px; margin: 20px; }
 
-/* Auth text spacing fix */
+/* Auth text spacing */
 .auth-card h2 { margin-bottom: 5px; color: #1e293b; }
 .subtitle { color: #64748b; font-size: 0.95rem; }
+
+/* ========== NEW DASHBOARD STRUCTURE (no JS impact) ========== */
+
+/* Two‑column dashboard */
+.dashboard-layout {
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+}
+.dashboard-sidebar {
+    flex: 0 0 220px;
+    background: #fff;
+    border-radius: 16px;
+    padding: 16px 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+    border: 1px solid #eef2f6;
+    position: sticky;
+    top: 20px;
+}
+.sidebar-tabs {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+.sidebar-tabs .tab-btn {
+    text-align: left;
+    padding: 12px 16px;
+    border-radius: 10px;
+    background: transparent;
+    border: none;
+    font-weight: 600;
+    color: #64748b;
+    transition: all 0.2s;
+    cursor: pointer;
+    font-size: 0.95rem;
+}
+.sidebar-tabs .tab-btn:hover {
+    background: #f1f5f9;
+    color: #1e293b;
+}
+.sidebar-tabs .tab-btn.active {
+    background: #eef2ff;
+    color: #4f46e5;
+    box-shadow: inset 0 0 0 1px #c7d2fe;
+}
+.dashboard-main {
+    flex: 1;
+    min-width: 0;
+}
+
+/* Search bar inside main area */
+.dashboard-main .search-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    padding: 18px 20px;
+    margin-bottom: 20px;
+}
+.dashboard-main .search-bar input { flex: 2 1 180px; }
+.dashboard-main .search-bar select { flex: 1 1 140px; }
+.dashboard-main .search-bar .btn { flex: 0 0 auto; }
+
+/* Admin dashboard tweaks */
+.admin-stats-grid {
+    grid-template-columns: repeat(3, 1fr);
+    margin-bottom: 24px;
+}
+@media (max-width: 640px) {
+    .admin-stats-grid { grid-template-columns: 1fr; }
+}
+.admin-header { margin-bottom: 8px; }
+.admin-claims-card { border-top: 4px solid #4f46e5; }
+
+/* Claim cards polish */
+#received-claims-list .card {
+    transition: box-shadow 0.15s;
+}
+#received-claims-list .card:hover {
+    box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+}
+
+/* Responsive: stack sidebar on mobile */
+@media (max-width: 768px) {
+    .dashboard-layout { flex-direction: column; }
+    .dashboard-sidebar {
+        width: 100%;
+        flex: 1 1 auto;
+        position: static;
+        padding: 12px;
+    }
+    .sidebar-tabs {
+        flex-direction: row;
+        overflow-x: auto;
+        gap: 4px;
+        padding-bottom: 4px;
+    }
+    .sidebar-tabs .tab-btn {
+        white-space: nowrap;
+        padding: 10px 14px;
+    }
+}
