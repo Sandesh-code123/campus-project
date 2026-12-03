@@ -3,13 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Campus Lost & Found</title>
+    <title>CampusFind · Lost & Found</title>
     <link rel="stylesheet" href="style.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
     <div id="toast" class="toast hidden"></div>
 
+    <!-- ========== NAVBAR ========== -->
     <nav class="navbar">
         <div class="nav-brand">CampusFind</div>
         <div id="auth-buttons" class="hidden">
@@ -22,7 +23,9 @@
         </div>
     </nav>
 
+    <!-- ========== MAIN CONTAINER ========== -->
     <div class="container">
+
         <!-- WELCOME -->
         <div id="welcome-section" class="card welcome-card">
             <h1>Welcome to CampusFind</h1>
@@ -47,79 +50,96 @@
             </div>
         </div>
 
-        <!-- STUDENT DASHBOARD -->
+        <!-- ========== STUDENT DASHBOARD (two‑column layout) ========== -->
         <div id="student-dashboard" class="hidden">
-            <div class="tabs">
-                <button class="tab-btn active" onclick="switchStudentTab('all-items', this)">All Items</button>
-                <button class="tab-btn" onclick="switchStudentTab('report-item', this)">Report Item</button>
-                <button class="tab-btn" onclick="switchStudentTab('my-listings', this)">My Claims & Listings</button>
-            </div>
 
-            <!-- TAB 1: ALL ITEMS -->
-            <div id="s-tab-all-items" class="tab-content">
-                <div class="search-bar card">
-                    <input type="text" id="search-input" placeholder="Search items...">
-                    <select id="filter-category">
-                        <option value="">All Categories</option>
-                        <option value="Bag">Bag</option>
-                        <option value="Electronics">Electronics</option>
-                        <option value="ID Card">ID Card</option>
-                        <option value="Books">Books</option>
-                        <option value="Wallet">Wallet</option>
-                        <option value="Keys">Keys</option>
-                        <option value="Other">Other</option>
-                    </select>
-                    <button class="btn btn-primary" onclick="loadItems()">Search</button>
-                </div>
-                <div id="items-grid" class="grid"></div>
-            </div>
+            <div class="dashboard-layout">
 
-            <!-- TAB 2: REPORT ITEM -->
-            <div id="s-tab-report-item" class="tab-content hidden">
-                <div class="card">
-                    <h2>Report an Item</h2>
-                    <div class="form-row">
-                        <div class="form-group"><label>Item Name</label><input type="text" id="item-title" placeholder="e.g. Black Wallet"></div>
-                        <div class="form-group"><label>Type</label>
-                            <select id="item-type"><option value="lost">I Lost this</option><option value="found">I Found this</option></select>
-                        </div>
+                <!-- SIDEBAR -->
+                <aside class="dashboard-sidebar">
+                    <div class="sidebar-tabs">
+                        <button class="tab-btn active" onclick="switchStudentTab('all-items', this)">📋 All Items</button>
+                        <button class="tab-btn" onclick="switchStudentTab('report-item', this)">📝 Report Item</button>
+                        <button class="tab-btn" onclick="switchStudentTab('my-listings', this)">📬 My Claims & Listings</button>
                     </div>
-                    <div class="form-group"><label>Description</label><input type="text" id="item-desc" placeholder="Any details..."></div>
-                    <div class="form-row">
-                        <div class="form-group"><label>Category</label>
-                            <select id="item-category">
-                                <option value="Bag">Bag</option><option value="Electronics">Electronics</option>
-                                <option value="ID Card">ID Card</option><option value="Books">Books</option>
-                                <option value="Wallet">Wallet</option><option value="Keys">Keys</option><option value="Other">Other</option>
+                </aside>
+
+                <!-- MAIN CONTENT -->
+                <div class="dashboard-main">
+
+                    <!-- TAB 1: ALL ITEMS -->
+                    <div id="s-tab-all-items" class="tab-content">
+                        <div class="search-bar card">
+                            <input type="text" id="search-input" placeholder="Search items...">
+                            <select id="filter-category">
+                                <option value="">All Categories</option>
+                                <option value="Bag">Bag</option>
+                                <option value="Electronics">Electronics</option>
+                                <option value="ID Card">ID Card</option>
+                                <option value="Books">Books</option>
+                                <option value="Wallet">Wallet</option>
+                                <option value="Keys">Keys</option>
+                                <option value="Other">Other</option>
                             </select>
+                            <button class="btn btn-primary" onclick="loadItems()">Search</button>
                         </div>
-                        <div class="form-group"><label>Location</label><input type="text" id="item-location" placeholder="e.g. Library"></div>
+                        <div id="items-grid" class="grid"></div>
                     </div>
-                    <div class="form-group"><label>Date</label><input type="date" id="item-date"></div>
-                    <button class="btn btn-primary" onclick="submitItem()">Submit Report</button>
-                </div>
-            </div>
 
-            <!-- TAB 3: MY LISTINGS -->
-            <div id="s-tab-my-listings" class="tab-content hidden">
-                <h2>Claims Received on My Items</h2>
-                <div id="received-claims-list"></div>
-            </div>
-        </div>
+                    <!-- TAB 2: REPORT ITEM -->
+                    <div id="s-tab-report-item" class="tab-content hidden">
+                        <div class="card">
+                            <h2>Report an Item</h2>
+                            <div class="form-row">
+                                <div class="form-group"><label>Item Name</label><input type="text" id="item-title" placeholder="e.g. Black Wallet"></div>
+                                <div class="form-group"><label>Type</label>
+                                    <select id="item-type"><option value="lost">I Lost this</option><option value="found">I Found this</option></select>
+                                </div>
+                            </div>
+                            <div class="form-group"><label>Description</label><input type="text" id="item-desc" placeholder="Any details..."></div>
+                            <div class="form-row">
+                                <div class="form-group"><label>Category</label>
+                                    <select id="item-category">
+                                        <option value="Bag">Bag</option><option value="Electronics">Electronics</option>
+                                        <option value="ID Card">ID Card</option><option value="Books">Books</option>
+                                        <option value="Wallet">Wallet</option><option value="Keys">Keys</option><option value="Other">Other</option>
+                                    </select>
+                                </div>
+                                <div class="form-group"><label>Location</label><input type="text" id="item-location" placeholder="e.g. Library"></div>
+                            </div>
+                            <div class="form-group"><label>Date</label><input type="date" id="item-date"></div>
+                            <button class="btn btn-primary" onclick="submitItem()">Submit Report</button>
+                        </div>
+                    </div>
 
-        <!-- ADMIN DASHBOARD (Completely separate) -->
+                    <!-- TAB 3: MY LISTINGS -->
+                    <div id="s-tab-my-listings" class="tab-content hidden">
+                        <h2>Claims Received on My Items</h2>
+                        <div id="received-claims-list"></div>
+                    </div>
+
+                </div><!-- /dashboard-main -->
+            </div><!-- /dashboard-layout -->
+        </div><!-- /student-dashboard -->
+
+        <!-- ========== ADMIN DASHBOARD ========== -->
         <div id="admin-dashboard" class="hidden">
-            <h2>Admin Control Center</h2>
-            <div id="admin-stats" class="grid" style="grid-template-columns: repeat(3, 1fr); margin-bottom: 20px; margin-top: 20px;"></div>
-            
-            <div class="card">
+            <div class="admin-header">
+                <h2>Admin Control Center</h2>
+                <p class="subtitle">Overview of all items and pending claims.</p>
+            </div>
+
+            <div id="admin-stats" class="grid admin-stats-grid"></div>
+
+            <div class="card admin-claims-card">
                 <h3>Pending Claims to Review</h3>
                 <div id="admin-claims-list" style="margin-top: 15px;"></div>
             </div>
         </div>
-    </div>
 
-    <!-- CLAIM MODAL with PROOF -->
+    </div><!-- /container -->
+
+    <!-- ========== CLAIM MODAL ========== -->
     <div id="claim-modal" class="hidden modal-overlay">
         <div class="modal-content card">
             <h3>Claim this Item</h3>
